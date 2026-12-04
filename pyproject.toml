@@ -1,0 +1,9 @@
+[project]
+name = "tachycam"
+version = "0.3.0"
+description = "Count a child's breaths from a phone video of the chest (WHO IMCI triage aid)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

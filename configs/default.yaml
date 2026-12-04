@@ -1,0 +1,48 @@
+# TachyCam configuration. Every number that can change a result lives here.
+# eval/tune.py writes a tuned copy (configs/tuned.yaml) using dev subjects only.
+
+video:
+  fps: 30               # constant frame rate after the ffmpeg re-encode
+  width: 160            # optical flow runs at this width, in pixels
+  min_seconds: 10
+  max_seconds: 60
+  ffmpeg_timeout_s: 60
+
+roi:
+  grid: [4, 4]          # frame split into 4x4 cells; each cell gives an x and a y motion signal
+  top_k: 4              # strongest agreeing cells fused into the final breathing signal
+
+signal:
+  lo_bpm: 6             # measurable range, breaths/min
+  hi_bpm: 90
+  order: 3              # Butterworth band-pass order
+  half_width_bpm: 3     # spectral window counted as "the peak" in the quality score
+  edge_margin_bpm: 1    # a peak this close to lo_bpm/hi_bpm is treated as unreliable
+
+quality:                # the gate that makes TachyCam refuse instead of guess
+  min_concentration: 0.5     # share of band power at the breathing peak (0-1)
+  max_disagreement_bpm: 3    # spectral and peak-count estimates must agree this closely
+  min_motion_px: 0.01        # smaller chest movement than this is camera noise, not breathing
+  max_other_motion_ratio: 4  # refuse if some region moves 4x more than the breathing region
+
+waveform:
+  out_hz: 10            # sample rate of the waveform returned to the frontend
+
+api:
+  max_upload_mb: 50
+  max_concurrent: 2     # analyses running at the same time; others wait
+  queue_timeout_s: 20   # wait this long for a free slot, then return 503
+
+eval:
+  dev_subjects: [S1, S2]     # tuning only; every other subject is held-out test
+  seed: 42
+  bootstrap_iters: 2000
+  tolerances_bpm: [2, 5]
+  imci_cutoffs: [40, 50]
+  max_reference_gap_bpm: 3   # flag clips whose manual-count reference is far from the metronome
+
+tuning:
+  target_mae_bpm: 2.0        # accept the most clips while dev MAE stays at or below this
+  min_accepted: 3
+  concentration_grid: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  motion_px_grid: [0.002, 0.005, 0.01, 0.02, 0.05, 0.1]

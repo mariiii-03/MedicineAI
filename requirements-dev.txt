@@ -1,0 +1,5 @@
+# Evaluation + tests, on top of the runtime requirements.
+-r requirements.txt
+matplotlib==3.11.2   # Bland-Altman plot
+httpx==0.29.0        # FastAPI TestClient
+pytest==9.2.0
