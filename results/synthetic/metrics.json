@@ -1,0 +1,297 @@
+{
+  "version": "0.3.0",
+  "config": {
+    "path": "results/synthetic/tuned.yaml",
+    "sha": "7b6f085eb8b5"
+  },
+  "synthetic": true,
+  "clips": {
+    "dev": 40,
+    "test": 40
+  },
+  "subjects": {
+    "dev": [
+      "S1",
+      "S2"
+    ],
+    "test": [
+      "S3",
+      "S4"
+    ]
+  },
+  "coverage": 0.75,
+  "gate": {
+    "big_error_threshold_bpm": 5,
+    "big_errors": 8,
+    "big_errors_refused": 8,
+    "good_threshold_bpm": 2,
+    "good_readings": 30,
+    "good_readings_refused": 0
+  },
+  "refusal_reasons": {
+    "irregular_motion": 10,
+    "estimates_disagree": 10,
+    "not_periodic": 4
+  },
+  "methods": {
+    "Naive: always predict the dev mean": {
+      "n": 40,
+      "mae": 12.25,
+      "mae_ci95": [
+        10.061875,
+        14.300312499999999
+      ],
+      "rmse": 14.0786851303664,
+      "bias": 0.1,
+      "loa95": [
+        -27.845050825522318,
+        28.04505082552232
+      ],
+      "within_2": 0.075,
+      "within_5": 0.2,
+      "imci": [
+        {
+          "cutoff": 40,
+          "tp": 0,
+          "fn": 16,
+          "fp": 0,
+          "tn": 24,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.19361341827271994
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8620194241710247,
+            1.0
+          ]
+        },
+        {
+          "cutoff": 50,
+          "tp": 0,
+          "fn": 8,
+          "fp": 0,
+          "tn": 32,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.3244156195108769
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8928172849426366,
+            1.0
+          ]
+        }
+      ]
+    },
+    "Classic: brightness + FFT (no optical flow)": {
+      "n": 40,
+      "mae": 13.925732421875,
+      "mae_ci95": [
+        8.86216064453125,
+        18.98119018554687
+      ],
+      "rmse": 21.214950440443538,
+      "bias": -13.672705078125,
+      "loa95": [
+        -45.87152717595139,
+        18.526117019701395
+      ],
+      "within_2": 0.475,
+      "within_5": 0.55,
+      "imci": [
+        {
+          "cutoff": 40,
+          "tp": 6,
+          "fn": 10,
+          "fp": 0,
+          "tn": 24,
+          "sensitivity": 0.375,
+          "sensitivity_ci95": [
+            0.18480982554752806,
+            0.613593529020652
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8620194241710247,
+            1.0
+          ]
+        },
+        {
+          "cutoff": 50,
+          "tp": 3,
+          "fn": 5,
+          "fp": 0,
+          "tn": 32,
+          "sensitivity": 0.375,
+          "sensitivity_ci95": [
+            0.13684175946152105,
+            0.6942621454161981
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8928172849426366,
+            1.0
+          ]
+        }
+      ]
+    },
+    "TachyCam, every clip (gate ignored)": {
+      "n": 40,
+      "mae": 5.973779296875,
+      "mae_ci95": [
+        2.59857666015625,
+        9.856404418945312
+      ],
+      "rmse": 13.294297045745065,
+      "bias": -5.674658203125,
+      "loa95": [
+        -29.53862647843944,
+        18.189310072189443
+      ],
+      "within_2": 0.75,
+      "within_5": 0.8,
+      "imci": [
+        {
+          "cutoff": 40,
+          "tp": 12,
+          "fn": 4,
+          "fp": 0,
+          "tn": 24,
+          "sensitivity": 0.75,
+          "sensitivity_ci95": [
+            0.5050123107060135,
+            0.8981809801576265
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8620194241710247,
+            1.0
+          ]
+        },
+        {
+          "cutoff": 50,
+          "tp": 6,
+          "fn": 2,
+          "fp": 0,
+          "tn": 32,
+          "sensitivity": 0.75,
+          "sensitivity_ci95": [
+            0.40926987910258916,
+            0.9285223111419724
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8928172849426366,
+            1.0
+          ]
+        }
+      ]
+    },
+    "TachyCam, accepted clips only": {
+      "n": 30,
+      "mae": 0.31399739583333336,
+      "mae_ci95": [
+        0.17710774739583335,
+        0.47400390624999994
+      ],
+      "rmse": 0.5268907800908021,
+      "bias": 0.08483072916666666,
+      "loa95": [
+        -0.9518265704978003,
+        1.1214880288311335
+      ],
+      "within_2": 1.0,
+      "within_5": 1.0,
+      "imci": [
+        {
+          "cutoff": 40,
+          "tp": 12,
+          "fn": 0,
+          "fp": 0,
+          "tn": 18,
+          "sensitivity": 1.0,
+          "sensitivity_ci95": [
+            0.7574992425007574,
+            1.0
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8241154494176252,
+            1.0
+          ]
+        },
+        {
+          "cutoff": 50,
+          "tp": 6,
+          "fn": 0,
+          "fp": 0,
+          "tn": 24,
+          "sensitivity": 1.0,
+          "sensitivity_ci95": [
+            0.6096569663469354,
+            0.9999999999999999
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8620194241710247,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  "by_condition": [
+    {
+      "group": "child_moving",
+      "n": 10,
+      "coverage": 0.0,
+      "mae_all": 22.953125,
+      "mae_accepted": null
+    },
+    {
+      "group": "low_light",
+      "n": 10,
+      "coverage": 1.0,
+      "mae_all": 0.3490234375,
+      "mae_accepted": 0.3490234375
+    },
+    {
+      "group": "normal",
+      "n": 10,
+      "coverage": 1.0,
+      "mae_all": 0.4330078125,
+      "mae_accepted": 0.4330078125
+    },
+    {
+      "group": "small_motion",
+      "n": 10,
+      "coverage": 1.0,
+      "mae_all": 0.1599609375,
+      "mae_accepted": 0.1599609375
+    }
+  ],
+  "by_subject": [
+    {
+      "group": "S3",
+      "n": 20,
+      "coverage": 0.75,
+      "mae_all": 6.03017578125,
+      "mae_accepted": 0.3199869791666667
+    },
+    {
+      "group": "S4",
+      "n": 20,
+      "coverage": 0.75,
+      "mae_all": 5.9173828125,
+      "mae_accepted": 0.3080078125
+    }
+  ],
+  "reference": {
+    "mean_counter_gap_bpm": 0.7,
+    "max_counter_gap_bpm": 2.0,
+    "clips_far_from_metronome": []
+  }
+}
