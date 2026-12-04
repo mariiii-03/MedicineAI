@@ -3,6 +3,6 @@
 __version__ = "0.3.0"
 
 DISCLAIMER = (
-    "Research prototype, not a medical device. Tested on adults and synthetic video, "
-    "not on infants. Never use it to override IMCI danger signs or clinical judgement."
+    "Research prototype, not a medical device. Not validated on infants or sick children. "
+    "Never use it to override IMCI danger signs or clinical judgement."
 )
