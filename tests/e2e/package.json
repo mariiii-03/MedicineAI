@@ -1,0 +1,12 @@
+{
+  "name": "tachycam-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser tests for the TachyCam frontend (system Chrome via Playwright). Not shipped.",
+  "scripts": {
+    "test": "node ui.e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

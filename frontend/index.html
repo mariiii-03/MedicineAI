@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; img-src 'self' data: blob:; connect-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F3EFE6">
+<title>TachyCam</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-row">
+    <p class="brand">TachyCam</p>
+    <p class="mast-version mono" id="version"></p>
+  </div>
+  <p class="mast-tag label" data-i18n="tagline"></p>
+</header>
+
+<section class="note" aria-labelledby="note-label">
+  <p class="label" id="note-label" data-i18n="noteLabel"></p>
+  <p id="disclaimer" class="note-text"></p>
+</section>
+<p id="notice-offline" class="notice" role="status" hidden></p>
+<p id="notice-ffmpeg" class="notice warn" role="alert" hidden></p>
+
+<main class="layout">
+  <div class="steps">
+    <section class="step" id="step-age" aria-labelledby="h-age">
+      <h2 class="step-h" id="h-age"><span class="step-n mono" aria-hidden="true">1</span><span data-i18n="stepAge"></span></h2>
+      <label class="label" for="age" data-i18n="ageLabel"></label>
+      <div class="age-row">
+        <input id="age" class="age-input mono" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" aria-describedby="age-help age-error">
+        <fieldset class="units">
+          <legend class="sr-only" data-i18n="ageUnit"></legend>
+          <input type="radio" name="unit" id="unit-m" value="months" checked><label for="unit-m" data-i18n="months"></label>
+          <input type="radio" name="unit" id="unit-y" value="years"><label for="unit-y" data-i18n="years"></label>
+        </fieldset>
+      </div>
+      <p id="age-help" class="help" aria-live="polite"></p>
+      <p id="age-error" class="field-error" hidden></p>
+      <table class="bands">
+        <caption class="label" data-i18n="bandsCaption"></caption>
+        <thead><tr><th scope="col" data-i18n="bandsAge"></th><th scope="col" data-i18n="bandsCutoff"></th><th scope="col"><span class="sr-only" data-i18n="bandsApplies"></span></th></tr></thead>
+        <tbody id="bands"></tbody>
+      </table>
+      <div id="resend-box" class="resend" hidden>
+        <button id="resend" class="btn" type="button" data-i18n="resend"></button>
+        <p class="help" data-i18n="resendNote"></p>
+      </div>
+    </section>
+
+    <section class="step" id="step-video" aria-labelledby="h-video">
+      <h2 class="step-h" id="h-video"><span class="step-n mono" aria-hidden="true">2</span><span data-i18n="stepVideo"></span></h2>
+      <div id="viewfinder" class="viewfinder" hidden>
+        <video id="preview" autoplay muted playsinline></video>
+        <div class="frame" aria-hidden="true"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span></div>
+        <p class="frame-text" id="frame-text" data-i18n="frameText"></p>
+        <p class="countdown mono" id="countdown" hidden><span id="count-digits"></span><span class="count-unit" data-i18n="secondsLeft"></span></p>
+      </div>
+      <div id="rec-controls" class="rec-controls" hidden>
+        <button id="rec-btn" class="rec" type="button">
+          <svg class="sweep" viewBox="0 0 100 100" aria-hidden="true"><circle class="sweep-track" cx="50" cy="50" r="46"></circle><circle class="sweep-arc" id="sweep-arc" cx="50" cy="50" r="46" pathLength="100"></circle></svg>
+          <span class="rec-core" aria-hidden="true"></span>
+          <span class="rec-label" id="rec-label"></span>
+        </button>
+        <button id="cam-close" class="btn quiet" type="button" data-i18n="camClose"></button>
+      </div>
+      <p id="rec-status" class="help" role="status"></p>
+      <div class="actions" id="video-actions">
+        <button id="cam-open" class="btn primary" type="button" data-i18n="camOpen"></button>
+        <button id="upload-btn" class="btn" type="button" data-i18n="upload"></button>
+        <input id="file" type="file" accept="video/*" hidden>
+      </div>
+      <p id="video-error" class="field-error" role="alert" hidden></p>
+      <p class="help privacy" data-i18n="privacy"></p>
+      <details class="samples">
+        <summary data-i18n="samplesTitle"></summary>
+        <p class="help" data-i18n="samplesNote"></p>
+        <ul id="samples" class="sample-list"></ul>
+      </details>
+    </section>
+  </div>
+
+  <section class="slip" id="step-result" aria-labelledby="h-result">
+    <h2 class="step-h" id="h-result"><span class="step-n mono" aria-hidden="true">3</span><span data-i18n="stepResult"></span></h2>
+
+    <div id="r-empty" class="r-empty">
+      <div class="strip-wrap"><svg id="strip-empty" class="strip" role="img"></svg></div>
+      <p class="empty-text" data-i18n="emptySlip"></p>
+    </div>
+
+    <div id="r-progress" class="r-progress" hidden>
+      <p id="progress-text" class="progress-text" role="status"></p>
+      <progress id="progress-bar" max="100" value="0"></progress>
+      <p class="elapsed mono" id="elapsed" aria-hidden="true"></p>
+      <button id="cancel" class="btn" type="button" data-i18n="cancel"></button>
+    </div>
+
+    <div id="r-error" class="r-error" role="alert" hidden>
+      <p class="label" data-i18n="errorLabel"></p>
+      <p id="error-text" class="error-text"></p>
+      <p id="retry-text" class="help mono-nums"></p>
+      <div class="actions">
+        <button id="retry-now" class="btn primary" type="button"></button>
+        <button id="error-new" class="btn" type="button" data-i18n="newMeasurement"></button>
+      </div>
+    </div>
+
+    <article id="r-result" class="r-result" hidden>
+      <div id="r-summary">
+        <div id="verdict" class="verdict">
+          <svg class="verdict-icon" viewBox="0 0 24 24" aria-hidden="true" id="verdict-icon"></svg>
+          <h3 id="r-heading" class="verdict-h" tabindex="-1"></h3>
+        </div>
+        <p id="r-reading" class="reading"><span id="r-rate" class="reading-num mono"></span><span class="reading-unit" data-i18n="unit"></span></p>
+        <p id="r-cutoff" class="cutoff"></p>
+        <p id="r-message" class="message"></p>
+        <ul id="r-quality" class="quality"></ul>
+        <p id="r-manual" class="manual" hidden></p>
+      </div>
+      <figure id="ruler-fig" class="ruler-fig">
+        <div class="ruler-wrap"><svg id="ruler" class="ruler" role="img"></svg></div>
+      </figure>
+      <figure class="strip-fig">
+        <div class="strip-wrap"><svg id="strip" class="strip" role="img"></svg></div>
+        <figcaption id="strip-caption" class="caption"></figcaption>
+      </figure>
+      <p id="r-meta" class="meta mono-nums"></p>
+      <div class="actions result-actions">
+        <button id="new-btn" class="btn primary" type="button" data-i18n="newMeasurement"></button>
+        <button id="change-age" class="btn" type="button" data-i18n="changeAge"></button>
+      </div>
+    </article>
+  </section>
+</main>
+<noscript><p class="notice warn">TachyCam needs JavaScript.</p></noscript>
+</body>
+</html>

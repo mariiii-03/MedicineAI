@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 SYN := data/synthetic
 
-.PHONY: install test synthetic eval reproduce api
+.PHONY: install test synthetic eval reproduce api e2e
 
 install:            ## create .venv with runtime + eval/test dependencies
 	python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
@@ -26,3 +26,6 @@ reproduce:          ## rerun tuning + evaluation from the published data/signals
 
 api:                ## run the backend API on http://127.0.0.1:8000 (docs at /docs)
 	$(PY) -m uvicorn tachycam.api:app --host 127.0.0.1 --port 8000
+
+e2e:                ## browser tests of the frontend (Playwright + system Chrome, deps only in tests/e2e)
+	cd tests/e2e && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund --silent && PY=$(abspath $(PY)) node ui.e2e.mjs

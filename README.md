@@ -12,7 +12,7 @@ is not good enough.
 | 1 | Analysis engine: video → breathing rate → quality gate → IMCI triage | Done, tested |
 | 2 | Evaluation: recording protocol, dev-only tuning, held-out metrics vs. baselines | Code done and tested on synthetic data. Real recordings still to be made |
 | 3 | HTTP API for the frontend, Docker deployment | Done, tested (Docker image not yet built) |
-| 4 | Frontend | Not started. Plan: [docs/PHASE4_FRONTEND.md](docs/PHASE4_FRONTEND.md) |
+| 4 | Frontend | Done, tested. See [docs/PHASE4_FRONTEND.md](docs/PHASE4_FRONTEND.md) |
 
 ## The problem and who has it
 - Pneumonia is the largest infectious cause of death in children: about 740,000 children under
@@ -51,6 +51,10 @@ make test                                         # 51 tests on synthetic videos
 .venv/bin/python -m tachycam analyze demo.mp4 --age-months 14
 make api                                          # API on http://127.0.0.1:8000, docs at /docs
 ```
+
+## Frontend
+`frontend/` is a single page (plain HTML, CSS and JavaScript modules, no build step) served by
+the API. Run `make api` and open http://127.0.0.1:8000. Browser tests: `make e2e`.
 
 ## API (for the Phase 4 frontend)
 `POST /api/analyze` takes a video and an optional `age_months`, and returns the rate, the

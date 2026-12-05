@@ -16,6 +16,7 @@ RUN pip install --no-cache-dir --user -r requirements.txt
 
 COPY --chown=app tachycam ./tachycam
 COPY --chown=app configs ./configs
+COPY --chown=app frontend ./frontend
 
 EXPOSE 7860
 CMD ["uvicorn", "tachycam.api:app", "--host", "0.0.0.0", "--port", "7860", "--limit-concurrency", "16"]

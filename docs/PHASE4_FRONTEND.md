@@ -1,4 +1,4 @@
-# Phase 4: frontend (not built yet)
+# Phase 4: frontend (built, in `frontend/`)
 
 The backend (Phases 1-3) is complete and tested. Phase 4 adds the screen a health worker or
 a judge uses. It talks only to the API in [API.md](API.md).

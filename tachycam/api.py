@@ -22,6 +22,7 @@ from typing import Literal
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from . import DISCLAIMER, __version__
@@ -41,6 +42,8 @@ EXTENSIONS = {".mp4", ".m4v", ".mov", ".webm", ".mkv", ".avi", ".3gp"}
 CONTENT_TYPES = {"video/mp4": ".mp4", "video/webm": ".webm", "video/quicktime": ".mov",
                  "video/x-matroska": ".mkv", "video/x-msvideo": ".avi", "video/3gpp": ".3gp"}
 _slots = threading.BoundedSemaphore(CFG["api"]["max_concurrent"])
+# The Phase 4 web app (static files). Next to tachycam/ both in the repo and in the Docker image.
+FRONTEND_DIR = pathlib.Path(__file__).resolve().parent.parent / "frontend"
 
 
 class Health(BaseModel):
@@ -126,10 +129,9 @@ if _origins:
     app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
-@app.get("/")
+@app.get("/api")
 def root() -> dict:
-    return {"name": "TachyCam API", "version": __version__, "docs": "/docs",
-            "frontend": "Phase 4 (not built yet)"}
+    return {"name": "TachyCam API", "version": __version__, "docs": "/docs", "frontend": "/"}
 
 
 @app.get("/api/health", response_model=Health)
@@ -189,3 +191,8 @@ def analyze(video: UploadFile = File(..., description="10-60 s video of the ches
     log.info("analysed %.1f s in %d ms: accepted=%s reasons=%s",
              out["duration_s"], out["processing_ms"], out["accepted"], out["quality"]["reasons"])
     return out
+
+
+# Mounted last so every API route above takes precedence. Serves index.html at "/".
+if FRONTEND_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
